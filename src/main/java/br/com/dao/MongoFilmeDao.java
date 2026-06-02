@@ -104,6 +104,46 @@ public class MongoFilmeDao implements FilmeDao {
     }
 
     @Override
+    public List<Filme> buscarComFiltroDeAno(Integer anoLancamento) {
+        List<Filme> lista = new ArrayList<>();
+
+        FindIterable <Document> cursor = filmeCollection.find(Filters.eq("anoLancamento", anoLancamento));
+
+        for (Document document : cursor) {
+            lista.add( new Filme(
+                    document.getObjectId("_id").toString(),
+                    document.getString("titulo"),
+                    document.getString("diretor"),
+                    document.getString("genero"),
+                    document.getInteger("anoLancamento"),
+                    document.getInteger("duracaoMinutos"),
+                    document.getDouble("avaliacao"),
+                    (StatusFilme) document.get("status")));
+        }
+        return lista;
+    }
+
+    @Override
+    public List<Filme> buscarComFiltroDeGenero(String genero) {
+        List<Filme> lista = new ArrayList<>();
+
+        FindIterable <Document> cursor = filmeCollection.find(Filters.eq("genero", genero));
+
+        for (Document document : cursor) {
+            lista.add( new Filme(
+                    document.getObjectId("_id").toString(),
+                    document.getString("titulo"),
+                    document.getString("diretor"),
+                    document.getString("genero"),
+                    document.getInteger("anoLancamento"),
+                    document.getInteger("duracaoMinutos"),
+                    document.getDouble("avaliacao"),
+                    (StatusFilme) document.get("status")));
+        }
+        return lista;
+    }
+
+    @Override
     public void excluir(String id) {
         filmeCollection.deleteOne(Filters.eq("_id", new ObjectId(id)));
     }

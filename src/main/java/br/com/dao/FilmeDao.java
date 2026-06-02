@@ -9,5 +9,7 @@ public interface FilmeDao {
     Filme buscarPorId(String id);
     List<Filme> buscarTodos();
     List<Filme> buscarComFiltro(String filtro);
+    List<Filme> buscarComFiltroDeAno(Integer anoLancamento);
+    List<Filme> buscarComFiltroDeGenero(String genero);
     void excluir(String id);
 }

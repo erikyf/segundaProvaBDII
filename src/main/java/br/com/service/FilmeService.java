@@ -56,4 +56,9 @@ public class FilmeService {
     public List<Filme> buscarComFiltro(String filtro) {
         return filmeDao.buscarComFiltro(filtro);
     }
+
+    public List<Filme> buscarComFiltroDeAno(Integer anoLancamento) { return filmeDao.buscarComFiltroDeAno(anoLancamento); }
+
+    public List<Filme> buscarComFiltroDeGenero(String genero) { return filmeDao.buscarComFiltroDeGenero(genero); }
+
 }
